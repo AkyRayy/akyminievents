@@ -1,0 +1,151 @@
+# made by @akydevv1
+# Цвета в сообщениях поддерживают:
+# - обычные коды: &6, &l, &o, &r
+# - HEX: &#FFD166, <#FFD166>, {#FFD166}, #FFD166
+# - RGB: rgb(255, 209, 102)
+# - vanilla RGB: &x&F&F&D&1&6&6
+settings:
+  duration-seconds: 180
+  minimal-online-players: 2
+  # Можно указать all или * вместо полного списка.
+  enabled-events:
+    - food_eaten
+    - damage_dealt
+    - damage_received
+    - blocks_mined
+    - mobs_killed
+    - players_killed
+    - fish_caught
+    - experience_gained
+    - items_picked_up
+    - blocks_placed
+    - arrows_shot
+    - projectiles_thrown
+    - animals_bred
+    - items_enchanted
+    - buckets_used
+    - entities_sheared
+    - potions_drunk
+
+automatic-start:
+  enabled: true
+  initial-delay-minutes: 5
+  interval-minutes: 30
+
+boss-bar:
+  enabled: true
+  color: YELLOW
+  style: SOLID
+
+events:
+  food_eaten:
+    display-name: "&#FFD166Обжора"
+    score-unit: "съедено еды"
+  damage_dealt:
+    display-name: "&#FF6B6BБерсерк"
+    score-unit: "нанесено урона"
+  damage_received:
+    display-name: "&#4D96FFТанк"
+    score-unit: "получено урона"
+  blocks_mined:
+    display-name: "&#C77DFFШахтер"
+    score-unit: "сломано блоков"
+  mobs_killed:
+    display-name: "&#95D5B2Охотник"
+    score-unit: "убито мобов"
+  players_killed:
+    display-name: "&#FF006EДуэлянт"
+    score-unit: "убито игроков"
+  fish_caught:
+    display-name: "&#48CAE4Рыбак"
+    score-unit: "поймано рыбы"
+  experience_gained:
+    display-name: "&#80ED99Опытный"
+    score-unit: "получено опыта"
+  items_picked_up:
+    display-name: "&#F72585Пылесос"
+    score-unit: "поднято предметов"
+  blocks_placed:
+    display-name: "&#B7E4C7Строитель"
+    score-unit: "поставлено блоков"
+  arrows_shot:
+    display-name: "&#F77F00Лучник"
+    score-unit: "выпущено стрел"
+  projectiles_thrown:
+    display-name: "&#9D4EDDМетатель"
+    score-unit: "брошено снарядов"
+  animals_bred:
+    display-name: "&#52B788Животновод"
+    score-unit: "разведено животных"
+  items_enchanted:
+    display-name: "&#B5179EЧародей"
+    score-unit: "зачаровано предметов"
+  buckets_used:
+    display-name: "&#00B4D8Водолей"
+    score-unit: "использовано ведер"
+  entities_sheared:
+    display-name: "&#F4A261Парикмахер"
+    score-unit: "пострижено существ"
+  potions_drunk:
+    display-name: "&#70E000Алхимик"
+    score-unit: "выпито зелий"
+
+rewards:
+  enabled: true
+  commands:
+    1:
+      - "give %player% diamond 3"
+      - "experience add %player% 10 levels"
+    2:
+      - "give %player% emerald 8"
+    3:
+      - "give %player% iron_ingot 16"
+
+messages:
+  prefix: "&#FFD166&lAkyMiniEvents &#6C757D» &r"
+  no-permission: "&#FF6B6BУ тебя нет прав для этой команды."
+  reload-started: "&#FFD166Перезагружаю конфиг асинхронно..."
+  reload-success: "&#6BCB77Конфиг успешно перезагружен."
+  reload-failed: "&#FF6B6BНе удалось перезагрузить конфиг: &#F8F9FA%error%"
+  unknown-subcommand: "&#FF6B6BНеизвестная подкоманда. Используй &#FFD166/ame help&#FF6B6B."
+  invalid-event: "&#FF6B6BНеизвестный ивент. Доступно: &#FFD166%events%&#FF6B6B."
+  event-already-running: "&#FF6B6BСейчас уже идет ивент &#FFD166%event%&#FF6B6B."
+  event-not-running: "&#FFD166Сейчас нет активного мини-ивента."
+  event-disabled: "&#FF6B6BЭтот мини-ивент выключен в конфиге."
+  not-enough-players: "&#FF6B6BДля старта нужно минимум &#FFD166%required% &#FF6B6Bигроков онлайн. Сейчас: &#FFD166%online%&#FF6B6B."
+  event-started: "&#6BCB77Стартовал мини-ивент &#FFD166%event%&#6BCB77! Время: &#4D96FF%time%&#6BCB77. Побеждает тот, кто наберет больше всего очков."
+  event-stopped: "&#FFD166Мини-ивент &#FFB703%event% &#FFD166остановлен администратором."
+  event-finished: "&#6BCB77Мини-ивент &#FFD166%event% &#6BCB77завершен!"
+  no-participants: "&#FFD166У мини-ивента нет участников с очками."
+  reward-issued: "&#6BCB77Выдана награда игроку &#FFD166%player% &#6BCB77за &#FFD166%place%&#6BCB77 место."
+  status-no-event: "&#FFD166Сейчас нет активного мини-ивента."
+  status-active: "&#6BCB77Активный ивент: &#FFD166%event%&#6BCB77. Осталось: &#4D96FF%time%&#6BCB77. Участников: &#FFD166%participants%&#6BCB77."
+  leaderboard-header: "&#FFD166&lТоп мини-ивента &#FFB703%event%&#FFD166&l:"
+  leaderboard-line: "&#FFD166#%place% &#F8F9FA%player% &#6C757D— &#6BCB77%score% &#ADB5BD(%unit%)"
+  boss-bar-title: "&#FFD166%event% &#6C757D| &#4D96FF%time% &#6C757D| &#F8F9FAЛидер: &#6BCB77%leader% &#ADB5BD(%score%)"
+  help:
+    - "&#6C757D&m----------------------------------------"
+    - "&#FFD166&lAkyMiniEvents &#ADB5BD— made by @akydevv1"
+    - "&#FFD166/ame status &#ADB5BD— текущий мини-ивент"
+    - "&#FFD166/ame top &#ADB5BD— топ активного мини-ивента"
+    - "&#FFD166/ame start random &#ADB5BD— случайный старт"
+    - "&#FFD166/ame start food_eaten &#ADB5BD— кто съест больше еды"
+    - "&#FFD166/ame start damage_dealt &#ADB5BD— кто нанесет больше урона"
+    - "&#FFD166/ame start damage_received &#ADB5BD— кто получит больше урона"
+    - "&#FFD166/ame start blocks_mined &#ADB5BD— кто сломает больше блоков"
+    - "&#FFD166/ame start mobs_killed &#ADB5BD— кто убьет больше мобов"
+    - "&#FFD166/ame start players_killed &#ADB5BD— кто убьет больше игроков"
+    - "&#FFD166/ame start fish_caught &#ADB5BD— кто поймает больше рыбы"
+    - "&#FFD166/ame start experience_gained &#ADB5BD— кто соберет больше опыта"
+    - "&#FFD166/ame start items_picked_up &#ADB5BD— кто поднимет больше предметов"
+    - "&#FFD166/ame start blocks_placed &#ADB5BD— кто поставит больше блоков"
+    - "&#FFD166/ame start arrows_shot &#ADB5BD— кто выпустит больше стрел"
+    - "&#FFD166/ame start projectiles_thrown &#ADB5BD— кто бросит больше снарядов"
+    - "&#FFD166/ame start animals_bred &#ADB5BD— кто разведет больше животных"
+    - "&#FFD166/ame start items_enchanted &#ADB5BD— кто зачарует больше предметов"
+    - "&#FFD166/ame start buckets_used &#ADB5BD— кто использует больше ведер"
+    - "&#FFD166/ame start entities_sheared &#ADB5BD— кто пострижет больше существ"
+    - "&#FFD166/ame start potions_drunk &#ADB5BD— кто выпьет больше зелий"
+    - "&#FFD166/ame stop &#ADB5BD— остановить активный мини-ивент"
+    - "&#FFD166/ame reload &#ADB5BD— перезагрузить конфиг"
+    - "&#6C757D&m----------------------------------------"

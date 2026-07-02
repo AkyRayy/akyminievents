@@ -1,0 +1,21 @@
+name: AkyMiniEvents
+version: '1.0.0'
+main: ru.akydevv.AkyMiniEventsPlugin
+api-version: '1.21'
+authors:
+  - akydevv1
+description: Мини-ивенты для русской аудитории. made by @akydevv1
+commands:
+  akyminievents:
+    description: Управление мини-ивентами AkyMiniEvents
+    usage: /akyminievents
+    aliases:
+      - ame
+      - minievent
+permissions:
+  akyminievents.use:
+    description: Доступ к просмотру статуса и топа мини-ивента
+    default: true
+  akyminievents.admin:
+    description: Управление запуском, остановкой и перезагрузкой мини-ивентов
+    default: op
